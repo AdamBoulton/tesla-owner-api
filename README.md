@@ -17,6 +17,7 @@
   <img alt="OpenAPI 3.0.3" src="https://img.shields.io/badge/OpenAPI-3.0.3-22d3ee.svg" />
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-0ea5e9.svg" />
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-10b981.svg" />
+  <a href="https://pypi.org/project/tesla-owner-api/"><img alt="PyPI" src="https://img.shields.io/pypi/v/tesla-owner-api.svg" /></a>
 </p>
 
 > **Disclaimer:** Unofficial, community-maintained documentation and tooling. Not affiliated with, endorsed by, or sponsored by Tesla, Inc. All example identifiers (`5YJSA1E26HF000001`, `1234567890123456`, `My Tesla`) are synthetic placeholders.
@@ -70,6 +71,9 @@ This project gives you everything needed to talk directly to Tesla's Owner API (
 ### 1. Install
 
 ```bash
+# From PyPI:
+pip install tesla-owner-api
+
 # Direct from GitHub (no clone required):
 pip install git+https://github.com/AdamBoulton/tesla-owner-api.git
 
