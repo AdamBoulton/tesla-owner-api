@@ -68,10 +68,16 @@ This project gives you everything needed to talk directly to Tesla's Owner API (
 ### 1. Install
 
 ```bash
+# Direct from GitHub (no clone required):
+pip install git+https://github.com/AdamBoulton/tesla-owner-api.git
+
+# Or from a local clone:
 pip install .
-# Or editable for development:
+# Editable for development:
 pip install -e .
 ```
+
+> **Using with an AI agent?** Point your agent at this repository and have it read [`AGENTS.md`](AGENTS.md) first for the source-of-truth files, API v96 gotchas, token safety rules, and read/write confirmation guidelines.
 
 ### 2. Authenticate (OAuth2 PKCE S256)
 
