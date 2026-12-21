@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How I reverse-engineered the Tesla Owner API from the Android app (OpenAPI spec + Python CLI)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reverse engineering the Tesla owner API from the Android app: 833 endpoints catalogued, an OpenAPI 3.0.3 spec and a zero-dependency Python CLI.">
+<meta name="keywords" content="tesla api, tesla owner api, openapi, reverse engineering, android, python cli, vehicle_data">
+<style> body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0b1020;color:#e6edf7;line-height:1.6}
+ header{background:#111827;padding:14px 24px;display:flex;gap:14px;align-items:center}
+ header a{color:#93c5fd;text-decoration:none;font-weight:600}
+ main{max-width:760px;margin:0 auto;padding:36px 24px}
+ h1{font-size:2rem;line-height:1.2;margin:0 0 .3rem}
+ h2{font-size:1.25rem;margin-top:2rem;color:#bfdbfe}
+ p,li{color:#cbd5e1}
+ code{background:#111827;padding:2px 6px;border-radius:4px}
+ a{color:#93c5fd}
+ .meta{color:#64748b;font-size:.9rem}
+ pre{background:#111827;padding:12px;border-radius:6px;overflow:auto}
+ footer{border-top:1px solid #1f2937;margin-top:40px;padding-top:16px;color:#64748b;font-size:.85rem}</style></head>
+<body>
+<header><a href="./">Tesla Owner API</a><a href="./swagger.html">Swagger UI</a><a href="https://github.com/AdamBoulton/tesla-owner-api">GitHub</a></header>
+<main>
+<h1>How I reverse-engineered the Tesla Owner API from the Android app</h1>
+<p class="meta">2026 · Tesla Owner API project</p>
+
+<p>Tesla's <code>api/1/*</code> owner API has been community-documented for years, but the docs had aged badly by the time the app reached API v96. The Android app ships its own endpoint catalogue and talks to the API using the same OAuth client anyone can use, so I decided to rebuild the documentation from that rather than guess from old blog posts.</p>
+
+<h2>1. Unpack the app</h2>
+<p>The APK (v4.63) holds the endpoint list in <code>assets/shared/ownerapi_endpoints.json</code>, alongside the React Native / Hermes bundle the app actually uses to call them. Together they describe <strong>833 endpoints</strong> — 413 GET, 376 POST, 23 PUT, 12 PATCH and 9 DELETE across vehicles, energy sites (Powerwall/solar), users, plus the app's BFF and commerce endpoints.</p>
+
+<h2>2. Use the app's own auth</h2>
+<p>The app is a normal OAuth2 + PKCE client: <code>client_id=ownerapi</code> against <code>https://auth.tesla.com/oauth2/v3</code>, redirecting to the deep link <code>tesla://auth/callback</code>. I logged in inside the app's Chrome Custom Tab and read the resulting token set from the app's auth repository on a rooted phone. No password ever touches the script — the access token lasts about 8 hours and the refresh token roughly 90 days.</p>
+
+<h2>3. Verify against a real car</h2>
+<p>Then I called the endpoints with the token and recorded what actually works:</p>
+<ul>
+<li><code>GET /api/1/products</code>, <code>/users/me</code>, <code>/vehicles/{id}</code>, <code>/vehicles/{id}/vehicle_data</code>, <code>release_notes</code>, <code>drivers</code>, <code>service_data</code>, <code>/users/feature_config</code> all returned 200.</li>
+<li><code>GET /api/1/vehicles</code> returns <strong>412</strong> ("Endpoint is only available on fleetapi") — use <code>/products</code> instead.</li>
+<li><code>vehicle_data</code> accepts the v96 <code>?endpoints=…</code> filter, and deep-sleeping cars return <strong>408</strong> until woken via <code>wake_up</code>.</li>
+<li>Commands are <code>POST /api/1/vehicles/{id}/command/&lt;action&gt;</code> — 64 of them, from <code>door_lock</code> to <code>charge_start</code>, <code>set_charge_limit</code>, <code>actuate_trunk</code>, <code>sentry_mode</code> and <code>remote_start_drive</code>.</li>
+</ul>
+
+<h2>4. Publish it properly</h2>
+<p>The result is a public repo with an <strong>OpenAPI 3.0.3</strong> spec (173 paths / 188 operations, all 64 commands, typed schemas for the common ones), a full reference catalogue, sanitised sample responses, a Swagger UI, and a <strong>zero-dependency Python CLI</strong> (<code>tesla-api</code>) that handles PKCE login, token refresh on 401 and the wake/408 retry.</p>
+<pre>pip install git+https://github.com/AdamBoulton/tesla-owner-api
+tesla-api login
+tesla-api vehicles
+tesla-api vehicle-data --id VIN</pre>
+
+<p>
+<a href="https://github.com/AdamBoulton/tesla-owner-api">GitHub repository</a> ·
+<a href="./swagger.html">Swagger UI</a> ·
+<a href="https://raw.githubusercontent.com/AdamBoulton/tesla-owner-api/main/openapi.yaml">openapi.yaml</a>
+</p>
+
+<h2>Cautions</h2>
+<p>The commands drive a real car: don't loop them, respect rate limits, keep bearer tokens out of logs and repos. Some flows (key pairing, signed commands, BLE, telemetry streaming) need more than the bearer token and aren't covered.</p>
+
+<footer>Unofficial; not affiliated with, or endorsed by, Tesla, Inc. MIT licensed.</footer>
+</main></body></html>
