@@ -21,6 +21,8 @@
 
 > **Disclaimer:** Unofficial, community-maintained documentation and tooling. Not affiliated with, endorsed by, or sponsored by Tesla, Inc. All example identifiers (`5YJSA1E26HF000001`, `1234567890123456`, `My Tesla`) are synthetic placeholders.
 
+> **Read the write-up:** [How this was reverse-engineered from the Android app](https://adamboulton.github.io/tesla-owner-api/writeup.html) · [Live Swagger UI](https://adamboulton.github.io/tesla-owner-api/swagger.html)
+
 ## What This API Can Do & Who It Is For
 
 This project gives you everything needed to talk directly to Tesla's Owner API (`api/1/*`) using your own account: a full **OpenAPI 3.0.3 specification**, an **interactive Swagger UI**, a **catalogue of real-world API quirks**, and a **zero-dependency Python client and CLI** (`tesla-api`).
