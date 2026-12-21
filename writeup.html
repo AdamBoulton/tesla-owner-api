@@ -41,10 +41,10 @@
 
 <h2>4. Publish it properly</h2>
 <p>The result is a public repo with an <strong>OpenAPI 3.0.3</strong> spec (173 paths / 188 operations, all 64 commands, typed schemas for the common ones), a full reference catalogue, sanitised sample responses, a Swagger UI, and a <strong>zero-dependency Python CLI</strong> (<code>tesla-api</code>) that handles PKCE login, token refresh on 401 and the wake/408 retry.</p>
-<pre>pip install git+https://github.com/AdamBoulton/tesla-owner-api
+<pre>pip install git+https://github.com/AdamBoulton/tesla-owner-api.git
 tesla-api login
-tesla-api vehicles
-tesla-api vehicle-data --id VIN</pre>
+tesla-api products
+tesla-api status</pre>
 
 <p>
 <a href="https://github.com/AdamBoulton/tesla-owner-api">GitHub repository</a> ·
