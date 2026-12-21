@@ -1,0 +1,21 @@
+name: Bug Report
+description: Report an issue with the OpenAPI spec, docs, or Python CLI
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Please sanitize any VINs, vehicle IDs, emails, GPS coordinates, and tokens before submitting.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tesla App / API version (if known)
+      placeholder: e.g. API v96 / App 4.63.0
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true

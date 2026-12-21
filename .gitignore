@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets & tokens (never commit!)
+*tokens*.json
+*.pem
+*.key
+.env
+.env.*
+
+# Editors & OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

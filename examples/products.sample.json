@@ -1,0 +1,38 @@
+{
+  "response": [
+    {
+      "id": 1234567890123456,
+      "user_id": 100001,
+      "vehicle_id": 9876543210,
+      "vin": "5YJSA1E26HF000001",
+      "color": null,
+      "access_type": "OWNER",
+      "display_name": "My Tesla",
+      "option_codes": null,
+      "mobile_access_disabled": false,
+      "infotainment_public_key": null,
+      "vcsec_public_key": null,
+      "granular_access": {
+        "hide_private": false
+      },
+      "tokens": null,
+      "state": "online",
+      "in_service": false,
+      "id_s": "1234567890123456",
+      "calendar_enabled": true,
+      "api_version": 96,
+      "backseat_token": null,
+      "backseat_token_updated_at": null,
+      "ble_autopair_enrolled": false,
+      "device_type": "vehicle",
+      "command_signing": "off",
+      "release_notes_supported": true,
+      "vehicle_passport_entrypoint_stays_prominent": true,
+      "enable_custom_google_map_id": true,
+      "passport_entrypoint_enabled": true,
+      "ios_owner_app_use_google_maps": true,
+      "show_supercharger_voting_breadcrumb": true
+    }
+  ],
+  "count": 1
+}

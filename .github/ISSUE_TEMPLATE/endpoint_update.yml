@@ -1,0 +1,17 @@
+name: Endpoint / Schema Contribution
+description: Propose a new request/response schema or verified API quirk
+body:
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint path & method
+      placeholder: e.g. POST /api/1/vehicles/{vin}/command/set_temps
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed request/response shape (sanitized!)
+      description: Strip all VINs, IDs, GPS coords, names, emails, and tokens.
+    validations:
+      required: true
